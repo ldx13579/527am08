@@ -1,0 +1,33 @@
+spring:
+  neo4j:
+    uri: bolt://localhost:7687
+    authentication:
+      username: neo4j
+      password: ${NEO4J_PASSWORD:password}
+    pool:
+      max-connection-pool-size: 50
+      connection-acquisition-timeout: 30s
+
+  graphql:
+    graphiql:
+      enabled: true
+    path: /graphql
+    schema:
+      locations: classpath:graphql/
+
+crawler:
+  dblp:
+    base-url: https://dblp.org
+    rate-limit-ms: 1000
+    venues: conf/acl,conf/emnlp,conf/naacl,conf/eacl,conf/coling,journals/tacl
+    years: 2024,2025,2026
+  semantic-scholar:
+    base-url: https://api.semanticscholar.org/graph/v1
+    api-key: ${S2_API_KEY:}
+    rate-limit-per-5min: 100
+    enabled: true
+
+logging:
+  level:
+    com.example.paperkg: INFO
+    org.springframework.data.neo4j: WARN

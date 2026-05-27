@@ -1,0 +1,48 @@
+type Query {
+    paperById(id: String!): Paper
+    citationNetwork(paperId: String!, depth: Int! = 2): CitationNetwork
+    searchPapers(keyword: String!, year: Int): [Paper!]!
+    papersByVenue(venue: String!, year: Int!): [Paper!]!
+}
+
+type Paper {
+    paperId: String!
+    title: String!
+    year: Int!
+    abstractText: String
+    doi: String
+    authors: [Author!]!
+    venue: Venue
+    citations: [Paper!]!
+}
+
+type Author {
+    name: String!
+    dblpPid: String
+}
+
+type Venue {
+    name: String!
+    type: String!
+}
+
+type CitationNetwork {
+    root: Paper!
+    nodes: [PaperNode!]!
+    edges: [CitationEdge!]!
+    totalNodes: Int!
+    maxDepthReached: Int!
+}
+
+type PaperNode {
+    paperId: String!
+    title: String!
+    year: Int!
+    venue: String
+    depth: Int!
+}
+
+type CitationEdge {
+    fromPaperId: String!
+    toPaperId: String!
+}

@@ -1,0 +1,22 @@
+spring:
+  neo4j:
+    uri: bolt://localhost:7687
+    authentication:
+      username: neo4j
+      password: test
+
+crawler:
+  dblp:
+    base-url: https://dblp.org
+    rate-limit-ms: 1000
+    venues: conf/acl
+    years: 2024
+  semantic-scholar:
+    base-url: https://api.semanticscholar.org/graph/v1
+    api-key:
+    rate-limit-per-5min: 100
+    enabled: false
+
+logging:
+  level:
+    com.example.paperkg: DEBUG
